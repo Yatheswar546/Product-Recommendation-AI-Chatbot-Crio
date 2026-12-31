@@ -22,20 +22,19 @@ const Sidebar = ({ mobileOpen, onClose, onNewChat }) => {
           </button>
         </div>
 
-        <button
-          type="button"
+        <Link
+          to="/"
           className="new-chat-button"
-          onClick={() => {
+          onClick={(event) => {
+            event.preventDefault();
             onNewChat();
             onClose();
           }}
         >
           <img src={newChatImage} alt="New chat" />
-
           <span>Want new suggestion?</span>
-
           <span className="new-chat-plus">+</span>
-        </button>
+        </Link>
 
         <Link
           to="/history"

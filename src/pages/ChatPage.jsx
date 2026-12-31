@@ -331,7 +331,12 @@ const ChatPage = () => {
               Ask
             </button>
 
-            <button type="submit" name="save" className="save-button">
+            <button
+              type="button"
+              name="save"
+              className="save-button"
+              onClick={handleSaveConversation}
+            >
               Save
             </button>
           </form>
