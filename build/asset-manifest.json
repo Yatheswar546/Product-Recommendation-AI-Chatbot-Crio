@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/static/css/main.d6c6ca89.css",
+    "main.js": "/static/js/main.f0236ae4.js",
+    "static/media/bot.png": "/static/media/bot.cf12d4d69fc48995b1fe.png",
+    "static/media/newchat.png": "/static/media/newchat.921ba98115d69a6c06d3.png",
+    "index.html": "/index.html",
+    "main.d6c6ca89.css.map": "/static/css/main.d6c6ca89.css.map",
+    "main.f0236ae4.js.map": "/static/js/main.f0236ae4.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.d6c6ca89.css",
+    "static/js/main.f0236ae4.js"
+  ]
+}

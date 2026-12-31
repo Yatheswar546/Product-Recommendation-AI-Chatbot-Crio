@@ -1,0 +1,1259 @@
+/* =========================================
+   MAIN APPLICATION LAYOUT
+========================================= */
+
+.chat-layout {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--background);
+  overflow: hidden;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.app-sidebar {
+  width: 21%;
+  min-width: 260px;
+  max-width: 380px;
+  min-height: 100vh;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+  z-index: 20;
+}
+
+.mobile-sidebar-header {
+  display: none;
+}
+
+.new-chat-button {
+  width: 100%;
+  min-height: 108px;
+  padding: 12px 20px;
+  border: none;
+  background: var(--primary);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.new-chat-button img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.new-chat-button span:nth-child(2) {
+  flex: 1;
+}
+
+.new-chat-plus {
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.new-chat-button:hover,
+.previous-suggestions-button:hover {
+  background: var(--primary-hover);
+}
+
+.previous-suggestions-button {
+  margin: 28px 8%;
+  padding: 14px 8px;
+  background: var(--primary);
+  color: var(--text);
+  text-decoration: none;
+  text-align: center;
+  font-size: 15px;
+  border-radius: 3px;
+  transition: background 0.2s ease;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.app-header {
+  min-height: 90px;
+  padding: 12px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  background: var(--background);
+}
+
+.app-header h1 {
+  color: #9181ae;
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.theme-label {
+  font-size: 12px;
+  color: var(--text);
+}
+
+.theme-toggle {
+  color: var(--text) !important;
+}
+
+.mobile-menu-button {
+  display: none !important;
+}
+
+/* =========================================
+   CHAT WORKSPACE
+========================================= */
+
+.chat-workspace {
+  flex: 1;
+  min-height: 0;
+  padding: 12px 24px 18px;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+}
+
+/* =========================================
+   WELCOME SECTION
+========================================= */
+
+.welcome-section {
+  width: 100%;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  padding-bottom: 38px;
+}
+
+.welcome-section h2 {
+  font-size: 30px;
+  color: var(--text);
+  font-weight: 600;
+  text-align: center;
+  margin: 0;
+}
+
+.welcome-bot-image {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+/* =========================================
+   QUICK SUGGESTION CARDS
+========================================= */
+
+.quick-suggestions {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+  margin-bottom: 22px;
+}
+
+.suggestion-card {
+  width: 100%;
+  min-height: 118px;
+  padding: 20px 26px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.suggestion-card:hover {
+  transform: translateY(-2px);
+  background: var(--primary);
+}
+
+.suggestion-card strong {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.suggestion-card span {
+  font-size: 16px;
+  color: var(--muted);
+}
+
+/* =========================================
+   CHAT MESSAGES
+========================================= */
+
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 8px 2px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.message-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+  width: 100%;
+}
+
+.message-avatar {
+  width: 46px;
+  height: 46px;
+  object-fit: cover;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.message-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.message-content strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 5px;
+  color: var(--text);
+}
+
+.message-content p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.message-content a {
+  color: #658bd5;
+  text-decoration: underline;
+}
+
+.message-time {
+  display: block;
+  margin-top: 8px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* =========================================
+   BOTTOM INPUT SECTION
+========================================= */
+
+.chat-input-form {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  padding-top: 5px;
+}
+
+.chat-input-form input {
+  flex: 1;
+  min-width: 0;
+  height: 65px;
+  padding: 0 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  outline: none;
+  color: var(--text);
+  font-size: 16px;
+}
+
+.chat-input-form input:focus {
+  border-color: #a78bcb;
+}
+
+.chat-input-form input::placeholder {
+  color: var(--muted);
+}
+
+.ask-button,
+.save-button {
+  min-width: 85px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--primary);
+  color: var(--text);
+  font-size: 15px;
+}
+
+.ask-button:hover,
+.save-button:hover {
+  background: var(--primary-hover);
+}
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
+
+.sidebar-overlay {
+  display: none;
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1024px) and (min-width: 769px) {
+  .app-sidebar {
+    width: 23%;
+    min-width: 220px;
+  }
+
+  .app-header h1 {
+    font-size: 25px;
+  }
+
+  .welcome-section {
+    min-height: 300px;
+  }
+
+  .welcome-section h2 {
+    font-size: 24px;
+  }
+
+  .quick-suggestions {
+    gap: 16px;
+  }
+
+  .suggestion-card {
+    min-height: 100px;
+    padding: 16px;
+  }
+
+  .suggestion-card strong {
+    font-size: 16px;
+  }
+
+  .suggestion-card span {
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+  .chat-layout {
+    min-height: 100dvh;
+  }
+
+  .main-content {
+    min-height: 100dvh;
+    width: 100%;
+  }
+
+  /* Mobile sidebar */
+
+  .app-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 70%;
+    max-width: 300px;
+    min-width: 0;
+    height: 100dvh;
+    min-height: 100dvh;
+    transform: translateX(-105%);
+    transition: transform 0.3s ease;
+    box-shadow: 5px 0 20px rgba(0, 0, 0, 0.12);
+  }
+
+  .app-sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+
+  .mobile-sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 12px 16px;
+    min-height: 45px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .mobile-sidebar-header button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: var(--text);
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 19;
+  }
+
+  /* Mobile header */
+
+  .mobile-menu-button {
+    display: inline-flex !important;
+    color: var(--text) !important;
+    padding: 5px !important;
+  }
+
+  .app-header {
+    min-height: 75px;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .app-header h1 {
+    flex: 1;
+    font-size: 19px;
+    line-height: 1.2;
+  }
+
+  .header-actions {
+    flex-shrink: 0;
+  }
+
+  /* Mobile workspace */
+
+  .chat-workspace {
+    padding: 10px 12px 12px;
+  }
+
+  /* Mobile welcome */
+
+  .welcome-section {
+    min-height: 180px;
+    padding-bottom: 20px;
+    gap: 12px;
+  }
+
+  .welcome-section h2 {
+    font-size: 17px;
+  }
+
+  .welcome-bot-image {
+    width: 60px;
+    height: 60px;
+  }
+
+  /* Mobile suggestions */
+
+  .quick-suggestions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .suggestion-card {
+    min-height: 70px;
+    padding: 10px;
+  }
+
+  .suggestion-card strong {
+    font-size: 13px;
+  }
+
+  .suggestion-card span {
+    font-size: 10px;
+  }
+
+  /* Mobile messages */
+
+  .message-card {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .message-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .message-content p {
+    font-size: 12px;
+  }
+
+  /* Mobile input */
+
+  .chat-input-form {
+    gap: 5px;
+  }
+
+  .chat-input-form input {
+    height: 48px;
+    font-size: 12px;
+    padding: 0 10px;
+  }
+
+  .ask-button,
+  .save-button {
+    min-width: 48px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 380px) {
+  .app-header h1 {
+    font-size: 16px;
+  }
+
+  .theme-label {
+    font-size: 9px;
+  }
+
+  .welcome-section h2 {
+    font-size: 14px;
+  }
+
+  .quick-suggestions {
+    gap: 8px;
+  }
+
+  .suggestion-card {
+    padding: 9px;
+  }
+
+  .chat-input-form {
+    gap: 4px;
+  }
+
+  .ask-button,
+  .save-button {
+    min-width: 42px;
+    padding: 0 6px;
+  }
+}
+
+/* =========================================
+   FIX INITIAL SCREEN SCROLLING
+========================================= */
+
+html,
+body,
+#root {
+  height: 100%;
+  min-height: 0;
+}
+
+body {
+  overflow: hidden;
+}
+
+.chat-layout {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.main-content {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.chat-workspace {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Initial welcome screen */
+
+.welcome-section {
+  flex-shrink: 1;
+  min-height: 0;
+  flex: 1;
+  padding-bottom: 20px;
+}
+
+/* Suggestion cards */
+
+.quick-suggestions {
+  flex-shrink: 0;
+  margin-bottom: 16px;
+}
+
+.suggestion-card {
+  min-height: 90px;
+}
+
+/* Chat message area */
+
+.chat-messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Input remains at the bottom */
+
+.chat-input-form {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   MOBILE INITIAL SCREEN
+========================================= */
+
+@media (max-width: 768px) {
+  .chat-layout,
+  .main-content {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .chat-workspace {
+    height: auto;
+    min-height: 0;
+    padding: 10px 12px;
+    overflow: hidden;
+  }
+
+  .welcome-section {
+    flex: 1;
+    min-height: 0;
+    padding-bottom: 12px;
+    gap: 8px;
+  }
+
+  .welcome-section h2 {
+    font-size: 16px;
+  }
+
+  .welcome-bot-image {
+    width: 50px;
+    height: 50px;
+  }
+
+  .quick-suggestions {
+    flex-shrink: 0;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .suggestion-card {
+    min-height: 65px;
+  }
+
+  .chat-messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .chat-input-form {
+    flex-shrink: 0;
+  }
+}
+
+/* =========================================
+   INDIVIDUAL RESPONSE FEEDBACK
+========================================= */
+
+.response-feedback {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Hidden by default */
+
+.feedback-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(3px);
+  transition: all 0.2s ease;
+}
+
+/* Show buttons when hovering over AI message */
+
+.bot-message:hover .feedback-buttons,
+.bot-message:focus-within .feedback-buttons {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.feedback-icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.feedback-icon-button:hover {
+  color: #8d75b7;
+}
+
+.feedback-icon-button.active {
+  color: #8d75b7;
+}
+
+/* Star rating */
+
+.response-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.response-rating > span {
+  font-size: 11px;
+  color: var(--text);
+}
+
+.star-rating {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.star-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #c8c8c8;
+  cursor: pointer;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.star-button svg {
+  font-size: 25px;
+}
+
+.star-button.selected {
+  color: #f5a900;
+}
+
+.star-button:hover {
+  transform: scale(1.15);
+}
+
+.star-button:disabled {
+  cursor: default;
+}
+
+.negative-feedback-status {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* =========================================
+   FEEDBACK MODAL
+========================================= */
+
+.feedback-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px !important;
+}
+
+.feedback-close-button {
+  margin-left: auto !important;
+}
+
+.feedback-modal-actions {
+  padding: 12px 24px 18px !important;
+}
+
+.feedback-modal-actions button {
+  background: var(--primary);
+  color: var(--text);
+  text-transform: none;
+  border-radius: 3px;
+  padding: 7px 20px;
+  box-shadow: none;
+}
+
+.feedback-modal-actions button:hover {
+  background: var(--primary-hover);
+  box-shadow: none;
+}
+
+.feedback-modal-actions button:disabled {
+  opacity: 0.5;
+}
+
+/* =========================================
+   TOUCH DEVICE FEEDBACK
+========================================= */
+
+@media (hover: none) {
+  .feedback-buttons {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+/* =========================================
+   MOBILE FEEDBACK
+========================================= */
+
+@media (max-width: 768px) {
+  .response-feedback {
+    margin-top: 10px;
+  }
+
+  .feedback-icon-button {
+    padding: 4px;
+  }
+
+  .star-button svg {
+    font-size: 23px;
+  }
+
+  .response-rating > span {
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   CONVERSATION HISTORY PAGE
+========================================= */
+
+.history-workspace {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 25px 24px;
+  background: var(--background);
+}
+
+.history-title {
+  text-align: center;
+  color: var(--text);
+  font-size: 25px;
+  font-weight: 600;
+  margin: 5px 0 25px;
+}
+
+/* Rating filter */
+
+.history-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 22px;
+}
+
+.history-filter label {
+  font-size: 12px;
+  color: var(--text);
+}
+
+.history-filter select {
+  width: 160px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+  cursor: pointer;
+}
+
+/* Conversation list */
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.history-conversation {
+  width: 100%;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+}
+
+/* Conversation heading */
+
+.history-conversation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.history-conversation-header span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* Individual messages */
+
+.history-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.history-message {
+  padding: 16px;
+  border-radius: 4px;
+  background: var(--primary);
+  color: var(--text);
+}
+
+.history-message strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.history-message p {
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.history-message-time {
+  display: block;
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.history-message a {
+  color: #658bd5;
+  overflow-wrap: anywhere;
+}
+
+.history-user-message {
+  background: var(--primary);
+}
+
+.history-bot-message {
+  background: var(--primary);
+}
+
+/* Individual response feedback */
+
+.history-feedback {
+  display: block;
+  margin-top: 9px;
+  font-size: 12px;
+}
+
+.history-feedback.positive {
+  color: #b47c00;
+}
+
+.history-feedback.negative {
+  color: var(--muted);
+}
+
+.history-feedback p {
+  margin-top: 5px;
+  font-size: 12px;
+}
+
+/* Overall feedback */
+
+.history-overall-feedback {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.history-overall-feedback p {
+  width: 100%;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+/* Empty history */
+
+.history-empty {
+  padding: 55px 20px;
+  text-align: center;
+  color: var(--text);
+}
+
+.history-empty h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.history-empty p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* =========================================
+   HISTORY MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+  .history-workspace {
+    padding: 18px 12px;
+  }
+
+  .history-title {
+    font-size: 21px;
+    margin-bottom: 20px;
+  }
+
+  .history-filter {
+    margin-bottom: 18px;
+  }
+
+  .history-filter select {
+    width: 100%;
+    max-width: 200px;
+  }
+
+  .history-conversation {
+    padding: 12px;
+  }
+
+  .history-conversation-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .history-message {
+    padding: 12px;
+  }
+
+  .history-message p {
+    font-size: 12px;
+  }
+
+  .history-overall-feedback {
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   END OF CONVERSATION FEEDBACK
+========================================= */
+
+.conversation-feedback {
+  width: 100%;
+  padding: 20px;
+  margin: 12px 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  box-shadow: var(--shadow);
+  color: var(--text);
+}
+
+.conversation-feedback h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+
+.conversation-feedback > p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.conversation-feedback form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.overall-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.overall-rating > span {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.overall-rating .star-button svg {
+  font-size: 30px;
+}
+
+.conversation-feedback label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.conversation-feedback textarea {
+  width: 100%;
+  min-height: 90px;
+  padding: 12px;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  outline: none;
+  background: var(--background);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.conversation-feedback textarea:focus {
+  border-color: #a78bcb;
+}
+
+.submit-conversation-feedback {
+  align-self: flex-start;
+  padding: 10px 20px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--primary);
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.submit-conversation-feedback:hover {
+  background: var(--primary-hover);
+}
+
+.submit-conversation-feedback:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.conversation-feedback.submitted {
+  padding: 18px;
+  background: var(--surface);
+}
+
+.conversation-feedback.submitted h3 {
+  color: var(--text);
+}
+
+.conversation-feedback.submitted p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.feedback-success-message {
+  color: #24864b;
+  font-size: 12px;
+  padding: 8px 0;
+}
+
+/* =========================================
+   MOBILE CONVERSATION FEEDBACK
+========================================= */
+
+@media (max-width: 768px) {
+  .conversation-feedback {
+    padding: 14px;
+    margin: 10px 0;
+  }
+
+  .conversation-feedback h3 {
+    font-size: 15px;
+  }
+
+  .conversation-feedback > p {
+    font-size: 12px;
+  }
+
+  .overall-rating .star-button svg {
+    font-size: 26px;
+  }
+
+  .conversation-feedback textarea {
+    min-height: 80px;
+    font-size: 12px;
+  }
+
+  .submit-conversation-feedback {
+    width: 100%;
+    padding: 11px;
+  }
+}
